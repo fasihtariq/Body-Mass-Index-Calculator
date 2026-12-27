@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator</title>
+  <style>
+    body {
+      font-family: Verdana, sans-serif;
+      background: #e6f2f1;
+      color: #12343b;
+      margin: 0;
+      padding: 20px;
+    }
+    main {
+      max-width: 360px;
+      margin: 40px auto;
+      background: white;
+      padding: 24px;
+      border-radius: 10px;
+    }
+    label { display: block; margin-top: 16px; }
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      font-size: 16px;
+      border: 1px solid #789;
+      border-radius: 6px;
+    }
+    button {
+      margin-top: 20px;
+      background: #0f6e6a;
+      color: white;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>BMI Calculator</h1>
+
+    <form id="bmiForm">
+      <label for="weight">Weight (kg)</label>
+      <input type="number" id="weight" min="1" step="any" required>
+
+      <label for="height">Height (cm)</label>
+      <input type="number" id="height" min="1" step="any" required>
+
+      <button type="submit">Calculate BMI</button>
+    </form>
+
+    <!-- Result section -->
+    <p id="result" aria-live="polite">Your BMI will appear here.</p>
+  </main>
+
+  <script>
+    // Run this code when the form is submitted
+    document.getElementById("bmiForm").addEventListener("submit", function (event) {
+      event.preventDefault(); // stop the page from reloading
+
+      // 1. Read the values typed by the user
+      const weight = Number(document.getElementById("weight").value);
+      const heightCm = Number(document.getElementById("height").value);
+
+      // 2. Convert height from centimetres to metres
+      const heightM = heightCm / 100;
+
+      // 3. BMI = weight / height squared
+      const bmi = weight / (heightM * heightM);
+
+      // 4. Show the answer with 1 decimal place
+      document.getElementById("result").textContent = "Your BMI is " + bmi.toFixed(1);
+    });
+  </script>
+</body>
+</html>
